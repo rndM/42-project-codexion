@@ -46,32 +46,32 @@ cd coders && make
 
 Arguments :
 
-- `number_of_coders` — nombre de codeurs
-- `time_to_burnout` — temps avant burn-out (ms)
-- `time_to_compile` — temps de compilation (ms)
-- `time_to_debug` — temps de débogage (ms)
-- `time_to_refactor` — temps de refactorisation (ms)
-- `number_of_compiles_required` — nombre de compilations requis
-- `dongle_cooldown` — temps de refroidissement dongle (ms)
-- `scheduler` — `fifo` ou `edf`
+- `number_of_coders`  -  nombre de codeurs
+- `time_to_burnout`  -  temps avant burn-out (ms)
+- `time_to_compile`  -  temps de compilation (ms)
+- `time_to_debug`  -  temps de débogage (ms)
+- `time_to_refactor`  -  temps de refactorisation (ms)
+- `number_of_compiles_required`  -  nombre de compilations requis
+- `dongle_cooldown`  -  temps de refroidissement dongle (ms)
+- `scheduler`  -  `fifo` ou `edf`
 
 ## Cas bloquants gérés
 
-- **Prévention d'interblocage** — acquisition ordonnée des dongles (index min en premier). Les deux codeurs prennent le dongle le plus bas avant le plus haut, brisant l'attente circulaire.
-- **Prévention de famine** — chaque dongle a une file de priorité (tas binaire) qui sert les requêtes par ordre d'arrivée (FIFO) ou par échéance (EDF).
-- **Respect du cooldown** — suivi via timestamp `last_release_time`, appliqué pendant la boucle d'attente.
-- **Détection précise du burn-out** — thread moniteur dédié qui vérifie toutes les 1 ms.
-- **Sérialisation des logs** — toutes les sorties passent par un mutex `log_mutex`.
-- **Arrêt thread-safe** — le flag `hub_finished` protégé par `hub_mutex` est vérifié par les codeurs avant tout changement d'état.
+- **Prévention d'interblocage**  -  acquisition ordonnée des dongles (index min en premier). Les deux codeurs prennent le dongle le plus bas avant le plus haut, brisant l'attente circulaire.
+- **Prévention de famine**  -  chaque dongle a une file de priorité (tas binaire) qui sert les requêtes par ordre d'arrivée (FIFO) ou par échéance (EDF).
+- **Respect du cooldown**  -  suivi via timestamp `last_release_time`, appliqué pendant la boucle d'attente.
+- **Détection précise du burn-out**  -  thread moniteur dédié qui vérifie toutes les 1 ms.
+- **Sérialisation des logs**  -  toutes les sorties passent par un mutex `log_mutex`.
+- **Arrêt thread-safe**  -  le flag `hub_finished` protégé par `hub_mutex` est vérifié par les codeurs avant tout changement d'état.
 
 ## Mécanismes de synchronisation
 
-- **Mutex par dongle** (`pthread_mutex_t`) — protège l'état du dongle.
-- **Hub mutex** (`hub_mutex`) — protège l'état global partagé.
-- **Log mutex** (`log_mutex`) — sérialise les appels `printf`.
-- **Tas binaire** — implémente la logique FIFO/EDF.
-- **Variable conditionnelle + timeout 1 ms** — remplace le polling.
-- **Thread moniteur** — thread dédié qui vérifie les échéances toutes les 1 ms.
+- **Mutex par dongle** (`pthread_mutex_t`)  -  protège l'état du dongle.
+- **Hub mutex** (`hub_mutex`)  -  protège l'état global partagé.
+- **Log mutex** (`log_mutex`)  -  sérialise les appels `printf`.
+- **Tas binaire**  -  implémente la logique FIFO/EDF.
+- **Variable conditionnelle + timeout 1 ms**  -  remplace le polling.
+- **Thread moniteur**  -  thread dédié qui vérifie les échéances toutes les 1 ms.
 
 ### Exemples de race conditions
 
@@ -86,7 +86,7 @@ Arguments :
 - [Threads, mutex et programmation concurrente en C - CodeQuoi](https://www.codequoi.com/threads-mutex-et-programmation-concurrente-en-c/)
 - [POSIX Threads Programming (LLNL)](https://hpc-tutorials.llnl.gov/posix/)
 - [Binary Heap (Wikipedia)](https://en.wikipedia.org/wiki/Binary_heap)
-- [man7.org — pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html)
+- [man7.org  -  pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html)
 
 ### Utilisation de l'IA
 
