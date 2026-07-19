@@ -1,3 +1,5 @@
+*Ce projet a été réalisé dans le cadre du tronc commun à l'École 42 Marseille.*
+
 # Codexion
 
 ---

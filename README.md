@@ -1,3 +1,5 @@
+*This project was completed as part of the common core curriculum at École 42 Marseille.*
+
 # Codexion
 
 ---
